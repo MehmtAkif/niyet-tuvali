@@ -1,0 +1,17 @@
+{
+  "name": "niyet-tuvali",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-native tuval: boş sayfa, kullanıcının niyetinden kutular (YZM301 bonus ödevi)",
+  "scripts": {
+    "sunucu": "node tools/sunucu.mjs",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:e2e": "playwright test",
+    "test:hepsi": "node --test \"tests/*.test.js\" && playwright test",
+    "golden:canli": "node tools/golden_canli.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

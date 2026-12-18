@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niyet Tuvali</title>
+  <meta name="description" content="Boş bir tuval. Ne görmek istediğini yaz; yapay zekâ bir kutu önersin, sen sakla.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='12' height='12' rx='3' fill='%235b5bd6'/><rect x='17' y='3' width='12' height='7' rx='3' fill='%23a5a5f0'/><rect x='17' y='13' width='12' height='16' rx='3' fill='%235b5bd6'/><rect x='3' y='18' width='12' height='11' rx='3' fill='%23a5a5f0'/></svg>">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <!-- Giriş (Z1): kullanıcı adıyla yerel oturum; her ad kendi tuvalini görür -->
+  <section id="giris" class="giris" hidden>
+    <form id="giris-form" class="giris-kart" novalidate>
+      <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h1>Niyet Tuvali</h1>
+      <p class="alt">Boş bir sayfa. Ne görmek istediğini söyle; yapay zekâ bir kutu önersin, beğenirsen sakla.</p>
+      <label for="kullanici">Kullanıcı adın</label>
+      <input id="kullanici" data-cy="kullanici" autocomplete="username" maxlength="24" placeholder="örn. akif" required>
+      <p id="giris-hata" class="hata-metin" role="alert"></p>
+      <button type="submit" class="birincil" data-cy="giris">Giriş yap</button>
+      <p class="kucuk">Bu sürümde oturum bu tarayıcıda tutulur; her kullanıcı adının tuvali ayrıdır.</p>
+    </form>
+  </section>
+
+  <section id="uygulama" class="uygulama" hidden>
+    <header class="ust">
+      <div class="marka"><div class="logo kucuk-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>Niyet Tuvali</div>
+      <div class="ust-sag">
+        <span class="kim">👤 <b id="kim" data-cy="kim"></b></span>
+        <button id="cikis" class="ikincil" data-cy="cikis">Çıkış</button>
+      </div>
+    </header>
+
+    <main id="tuval-alani" class="tuval-alani">
+      <div id="bos" class="bos" data-cy="bos-tuval" hidden>
+        <p class="bos-baslik">Tuvalin boş.</p>
+        <p>Aşağıya ne görmek istediğini yaz. Örneğin:</p>
+        <div id="ornekler" class="ornekler"></div>
+      </div>
+      <div id="tuval" class="tuval" data-cy="tuval" aria-label="Tuval"></div>
+    </main>
+
+    <footer class="komut">
+      <div id="durum" class="durum" role="status" aria-live="polite" data-cy="durum"></div>
+      <div id="duzenleme-etiketi" class="duzenleme-etiketi" hidden>
+        <span>✎ <b id="duzenlenen-ad"></b> kutusunu düzenliyorsun</span>
+        <button type="button" id="duzenleme-iptal" class="metin-dugme" data-cy="duzenleme-iptal">vazgeç</button>
+      </div>
+      <form id="komut-form" class="komut-form">
+        <input id="niyet" data-cy="niyet" autocomplete="off" maxlength="400"
+               placeholder="Ne görmek istersin? örn. “Final sınavıma geri sayım koy”" aria-label="İsteğin">
+        <button type="button" id="mikrofon" class="ikincil mikrofon" title="Sesle söyle" aria-label="Sesle söyle" hidden>🎤</button>
+        <button type="submit" id="gonder" class="birincil" data-cy="gonder">Oluştur</button>
+      </form>
+    </footer>
+  </section>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

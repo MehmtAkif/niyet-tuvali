@@ -1,0 +1,6 @@
+tests/
+tools/
+eval/
+playwright.config.js
+test-results/
+playwright-report/
