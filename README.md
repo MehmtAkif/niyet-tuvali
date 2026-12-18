@@ -6,7 +6,7 @@ Giriş yapınca **bomboş bir tuval** açılır. Ne görmek istediğini yazarsı
 
 | | |
 |---|---|
-| **Canlı** | _Vercel linki buraya_ |
+| **Canlı** | **https://niyet-tuvali-orpin.vercel.app** |
 | **Demo videosu** | _YouTube linki buraya_ |
 | **LLM** | OpenRouter · `google/gemini-3.1-flash-lite` · `temperature: 0` · JSON şeması (strict) |
 | **Sorgu başına maliyet** | ≈ **$0.0005** (golden set ortalaması; 1000 sorgu ≈ 0.52 $) |

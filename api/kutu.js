@@ -8,7 +8,12 @@ export default async function handler(req, res) {
     res.status(405).json({ ok: false, hata: "Yalnız POST kabul edilir." });
     return;
   }
-  let girdi = req.body;
+  let girdi;
+  try {
+    girdi = req.body; // Vercel bozuk JSON'da bu erişimde hata fırlatır
+  } catch {
+    girdi = null;
+  }
   if (typeof girdi === "string") {
     try { girdi = JSON.parse(girdi); } catch { girdi = null; }
   }
